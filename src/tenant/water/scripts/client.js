@@ -697,6 +697,21 @@ function tryParseJson(value) {
     }
 }
 
+/**
+ * TEMPORARY - remove once the APIM PII redaction issue is fixed.
+ * APIM masks personal information (PID, names, emails, phone numbers, addresses)
+ * before it reaches the FormSupportAgent. The agent is told to leave those fields
+ * empty and ask the user to type them in; this is a backstop so a masked value
+ * (a run of asterisks, or a whole-value placeholder like "[REDACTED]" / "[PhoneNumber]")
+ * is never written into the form if the agent echoes it anyway.
+ */
+function isRedactedValue(value) {
+    const text = String(value ?? '').trim();
+    if (/\*{3,}/.test(text)) return true;
+    if (/\[\s*redacted\s*\]/i.test(text)) return true;
+    return /^[\[<][A-Za-z_ ]{2,40}[\]>]$/.test(text);
+}
+
 function parseFormSupportSuggestions(response) {
     const suggestions = [];
     const responseArr = response && Array.isArray(response.response) ? response.response : [];
@@ -715,6 +730,11 @@ function parseFormSupportSuggestions(response) {
                 // the queue at all: no DOM polling, and no busy overlay raised over a
                 // response that was never going to change the form.
                 if (String(parsedItem.suggestedvalue ?? '').trim() === '') return;
+                // Never write a PII-masked value into the form (see isRedactedValue).
+                if (isRedactedValue(parsedItem.suggestedvalue)) {
+                    console.warn(`Skipping redacted suggestion for field "${parsedItem.id}".`);
+                    return;
+                }
                 suggestions.push({
                     id: parsedItem.id,
                     type: String(parsedItem.type || '').toLowerCase(),
