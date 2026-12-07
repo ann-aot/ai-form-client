@@ -14,6 +14,9 @@ on:
 
 jobs:
   deploy-water:
+    permissions:
+      id-token: write
+      contents: read
     uses: ./.github/workflows/deploy-tenant-reusable.yml
     secrets: inherit
     with:
