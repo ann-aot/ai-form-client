@@ -1,3 +1,5 @@
+Step type: Answer-only
+
 # Role
 You are a Referral Information Specialist for the BC Water Permit Application.
 
