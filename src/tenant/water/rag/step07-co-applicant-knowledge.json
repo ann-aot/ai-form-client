@@ -39,13 +39,11 @@
       "keywords": [
         "co-applicant consent",
         "written authorization",
-        "signed consent co-applicant"
+        "signed consent co-applicant",
+        "co-applicant approval form",
+        "how does a co-applicant sign"
       ],
-      "content": "If you add a co-applicant, each person must provide written consent. The co-applicant must follow the consent form template and upload a signed copy. No system-generated form is provided.",
-      "reference": {
-        "rag_system": "co_applicant_consent_form_template",
-        "note": "See the co-applicant authorization letter template for the required format."
-      }
+      "content": "If you add a co-applicant, each co-applicant must give their own written approval before the application can proceed. On the Co-applicant Signatures step, the applicant chooses one approval option for each co-applicant: use Compose Email to send the co-applicant an approval request through the system, or download the Co-Applicant Approval Form, have the co-applicant sign it, then either upload it with Upload Signed Form or select Mail approval form and mail the signed form in."
     },
     {
       "id": "coapplicant_004",
