@@ -38,6 +38,24 @@
         "government ministry referral"
       ],
       "content": "The applicant answers the required question 'Consent to referral and First Nation consultation'. This consent is for the disclosure of information contained in the application to other agencies, government ministries, affected parties, or First Nations for referral or consultation purposes."
+    },
+    {
+      "id": "referral_004",
+      "section": "Applicant Consent",
+      "title": "Is Consent to Referral Required",
+      "keywords": [
+        "do I have to consent to the referral",
+        "is consent to referral required",
+        "consent required to submit",
+        "consent to referral and first nation consultation"
+      ],
+      "content": "Yes. You need to check the Consent to Referral and First Nation Consultation box to submit your application.",
+      "references": [
+        {
+          "title": "Consulting with First Nations",
+          "url": "https://www2.gov.bc.ca/gov/content/environment/natural-resource-stewardship/consulting-with-first-nations?keyword=7"
+        }
+      ]
     }
   ]
 }
