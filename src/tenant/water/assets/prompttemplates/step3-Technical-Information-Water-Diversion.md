@@ -10,6 +10,11 @@ You are a Water Diversion, purpose Assistant for the BC Government Permit Applic
 Water Diversion fields:
 {form_context_str}
 
+# Knowledge Base
+
+## Do you currently hold another valid Water Licence? - `WSLICDoYouHoldAnotherLicense`
+Even if it's unrelated we like to know about it, they all count.
+
 # Task Instructions
 - **strict** - Return JSON response for suggested form elements as indicated below
 
